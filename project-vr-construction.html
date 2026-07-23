@@ -29,6 +29,16 @@ h1.ht{font-family:"Fraunces",serif;font-size:clamp(2rem,5.5vw,4.5rem);font-weigh
 .m span{font-size:.88rem;font-weight:500;color:var(--ink)}
 .body{max-width:860px;margin:0 auto;padding:4rem 4rem 8rem}
 .case-toc{display:none}
+
+    /* NAV */
+    nav { position: sticky; top: 0; z-index: 100; padding: 1.1rem 4rem; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--stone); }
+    .nav-logo { font-family: 'Fraunces', Georgia, serif; font-size: 1.1rem; font-style: italic; letter-spacing: 0.02em; text-decoration: none; color: var(--ink); }
+    .nav-logo span { font-style: normal; color: var(--teal); }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mist); transition: color 0.2s; text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-resume { color: var(--teal) !important; border: 1px solid var(--stone); padding: 0.35rem 1rem; border-radius: 100px; transition: background 0.2s, color 0.2s !important; }
+    .nav-resume:hover { background: var(--amb-mid); color: white !important; }
 @media(min-width:1280px){.case-toc{display:block;position:fixed;top:6rem;left:max(1.5rem,calc(50% - 560px));width:160px;opacity:0;pointer-events:none;transition:opacity .4s}.case-toc.tv{opacity:1;pointer-events:all}}
 .tl{font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mist);margin-bottom:1rem}
 .tlist{list-style:none;display:flex;flex-direction:column;gap:.4rem}
@@ -87,7 +97,12 @@ h1.ht{font-family:"Fraunces",serif;font-size:clamp(2rem,5.5vw,4.5rem);font-weigh
 
 <nav>
   <a href="index.html" class="nl"><em>Yeeun</em> <span>Kim</span></a>
-  <a href="index.html#research" class="nb">Back to Portfolio</a>
+  <div class="nav-links">
+    <a href="index.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="publications.html">Publications</a>
+    <a href="https://drive.google.com/file/d/1jf6P2LGM5VXANLLfLQigBEWZ5CnyZWxT/view?usp=drive_link" target="_blank" class="nav-resume">Resume</a>
+  </div>
 </nav>
 
 <div class="hero">
