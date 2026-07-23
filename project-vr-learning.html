@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VR Learning Design — Yeeun Kim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;1,9..144,200;1,9..144,300&family=Instrument+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink:        #0F1A1E;
+      --teal:       #1A6B7A;
+      --teal-mid:   #2D8C9E;
+      --teal-light: #D8F0F4;
+      --teal-pale:  #F0F9FB;
+      --stone:      #E0EEF1;
+      --mist:       #7A9FA8;
+      --paper:      #FFFFFF;
+      --white:      #F5FAFB;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Instrument Sans', sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; font-weight: 300; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; z-index: 100; padding: 1.1rem 4rem; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--stone); }
+    .nav-logo { font-family: 'Fraunces', Georgia, serif; font-size: 1.1rem; font-weight: 300; font-style: italic; letter-spacing: 0.02em; text-decoration: none; color: var(--ink); }
+    .nav-logo span { font-style: normal; color: var(--teal); }
+    .nav-back { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); text-decoration: none; transition: opacity 0.2s; }
+    .nav-back:hover { opacity: 0.6; }
+
+    /* HERO */
+    .case-hero { background: var(--teal); padding: 6rem 4rem 0; position: relative; overflow: hidden; }
+    .case-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 40%, rgba(45,140,158,0.3) 0%, transparent 65%); pointer-events: none; }
+    .hero-inner { max-width: 860px; margin: 0 auto; position: relative; }
+    .case-tag { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal-light); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.75rem; }
+    .case-tag::before { content: ''; display: block; width: 24px; height: 1px; background: var(--teal-light); }
+    .case-title { font-family: 'Fraunces', serif; font-size: clamp(2.5rem, 7vw, 6rem); font-weight: 200; line-height: 1.05; letter-spacing: -0.03em; color: #fff; margin-bottom: 0.6rem; }
+    .case-subtitle { font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.5); margin-bottom: 3rem; }
+    .hero-cover { width: 100%; margin-top: 3rem; border-radius: 8px 8px 0 0; overflow: hidden; }
+    .hero-cover img { width: 100%; display: block; }
+
+    /* META */
+    .case-meta { background: var(--teal-pale); border-bottom: 1px solid var(--stone); padding: 0 4rem; }
+    .case-meta-inner { max-width: 860px; margin: 0 auto; display: flex; flex-wrap: wrap; }
+    .meta-item { padding: 1.5rem 2.5rem 1.5rem 0; margin-right: 2.5rem; border-right: 1px solid var(--stone); }
+    .meta-item:last-child { border-right: none; }
+    .meta-item label { display: block; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal-mid); margin-bottom: 0.35rem; }
+    .meta-item span { font-size: 0.88rem; font-weight: 500; color: var(--ink); }
+
+    /* BODY */
+    .case-body { max-width: 860px; margin: 0 auto; padding: 4rem 4rem 8rem; }
+
+    /* TOC */
+    .case-toc { display: none; }
+    @media (min-width: 1280px) {
+      .case-toc { display: block; position: fixed; top: 6rem; left: max(1.5rem, calc(50% - 560px)); width: 160px; opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+      .case-toc.toc-visible { opacity: 1; pointer-events: all; }
+    }
+    .toc-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mist); margin-bottom: 1rem; }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .toc-list a { font-size: 0.78rem; color: var(--mist); text-decoration: none; display: block; padding: 0.2rem 0 0.2rem 0.75rem; border-left: 2px solid transparent; transition: color 0.2s, border-color 0.2s; line-height: 1.4; }
+    .toc-list a:hover { color: var(--teal); border-left-color: var(--teal); }
+
+    /* SECTIONS */
+    .case-section { margin-bottom: 5rem; scroll-margin-top: 6rem; }
+    .case-section h2 { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 300; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--stone); }
+    .case-section h3 { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 400; color: var(--teal); margin: 2rem 0 0.75rem; }
+    .case-section p { font-size: 0.95rem; line-height: 1.9; color: #475569; margin-bottom: 1rem; }
+    .case-section ul { margin: 0.75rem 0 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; }
+    .case-section ul li { font-size: 0.92rem; line-height: 1.75; color: #475569; }
+
+    /* IMAGES */
+    figure.case-img { width: 100%; border-radius: 8px; overflow: hidden; margin: 1.75rem 0; border: 1px solid var(--stone); }
+    figure.case-img img { width: 100%; display: block; }
+    figure.case-img figcaption { font-size: 0.7rem; color: var(--mist); letter-spacing: 0.1em; text-transform: uppercase; padding: 0.6rem 1rem; background: var(--teal-pale); border-top: 1px solid var(--stone); }
+
+    .img-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.75rem 0; }
+    .img-grid-2 figure { border-radius: 8px; overflow: hidden; border: 1px solid var(--stone); }
+    .img-grid-2 img { width: 100%; display: block; }
+    .img-grid-2 figcaption { font-size: 0.68rem; color: var(--mist); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.5rem 0.75rem; background: var(--teal-pale); border-top: 1px solid var(--stone); }
+
+    /* FINDING BOX */
+    .finding-box { background: var(--teal-light); border-left: 3px solid var(--teal); padding: 1.25rem 1.5rem; margin: 1.75rem 0; border-radius: 0 6px 6px 0; }
+    .finding-box strong { display: block; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.5rem; }
+    .finding-box p { font-size: 0.92rem; line-height: 1.75; color: var(--ink) !important; margin: 0 !important; }
+
+    /* PHASE LABEL */
+    .phase-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal-mid); background: var(--teal-light); display: inline-block; padding: 0.3rem 0.8rem; border-radius: 100px; margin-bottom: 1.25rem; }
+
+    /* STAT GRID */
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--stone); border: 1px solid var(--stone); border-radius: 6px; overflow: hidden; margin: 1.75rem 0; }
+    .stat-cell { background: var(--white); padding: 1.25rem; text-align: center; }
+    .stat-num { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 200; color: var(--teal); line-height: 1; margin-bottom: 0.3rem; }
+    .stat-label { font-size: 0.68rem; color: var(--mist); letter-spacing: 0.05em; }
+
+    /* NEXT PROJECT */
+    .next-project { border-top: 1px solid var(--stone); padding: 3rem 4rem; max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .next-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mist); margin-bottom: 0.5rem; }
+    .next-title { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 300; color: var(--ink); text-decoration: none; transition: color 0.2s; }
+    .next-title:hover { color: var(--teal); }
+
+    /* RESPONSIVE */
+    @media (max-width: 760px) {
+      nav { padding: 1rem 1.5rem; }
+      .case-hero { padding: 4rem 1.5rem 0; }
+      .case-meta { padding: 0 1.5rem; }
+      .case-body { padding: 2rem 1.5rem 5rem; }
+      .next-project { padding: 2rem 1.5rem; flex-direction: column; gap: 1rem; }
+      .stat-grid { grid-template-columns: repeat(2,1fr); }
+      .img-grid-2 { grid-template-columns: 1fr; }
+      .meta-item { padding: 1rem 1rem 1rem 0; margin-right: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo"><em>Yeeun</em> <span>Kim</span></a>
+    <a href="index.html#research" class="nav-back">← Back to Portfolio</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="case-hero">
+    <div class="hero-inner">
+      <p class="case-tag">UX Research · University of Michigan · Spatial Computing</p>
+      <h1 class="case-title">VR Learning Design<br>for Spatial Computing</h1>
+      <p class="case-subtitle">Designing effective VR classroom settings for instructors through co-design</p>
+      <div class="hero-cover">
+        <img src="assets/vr/classroom.png" alt="VR classroom viewpoint in ENGAGE VR">
+      </div>
+    </div>
+  </div>
+
+  <!-- META -->
+  <div class="case-meta">
+    <div class="case-meta-inner">
+      <div class="meta-item"><label>Role</label><span>UX Researcher</span></div>
+      <div class="meta-item"><label>Team</label><span>Ruby Kim · Liwei Wu · Ryan Kim</span></div>
+      <div class="meta-item"><label>Advisor</label><span>Prof. Michael Nebeling</span></div>
+      <div class="meta-item"><label>Institution</label><span>University of Michigan</span></div>
+      <div class="meta-item"><label>Methods</label><span>Focus Group · Co-design · Qualitative Coding</span></div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <aside class="case-toc" id="caseToc">
+    <p class="toc-label">Contents</p>
+    <ul class="toc-list">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#background">Background</a></li>
+      <li><a href="#aims">Specific Aims</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#pilot">Pilot Study</a></li>
+      <li><a href="#survey">Survey Findings</a></li>
+      <li><a href="#findings">Key Findings</a></li>
+      <li><a href="#reflection">Reflection</a></li>
+    </ul>
+  </aside>
+
+  <div class="case-body">
+
+    <!-- OVERVIEW -->
+    <div class="case-section" id="overview">
+      <h2>Overview</h2>
+      <p>As VR classrooms enter higher education, a critical design gap has been overlooked: most VR learning environments are designed around the student experience, not the instructor's. This project investigated how environmental settings, design parameters, and VR teaching tools shape instructors' experience in immersive learning environments.</p>
+      <p>Through focus group interviews, co-design workshops with instructors and VR designers, and qualitative coding, this study produced actionable design requirements for effective VR classroom settings.</p>
+
+      <div class="stat-grid">
+        <div class="stat-cell"><div class="stat-num">6</div><div class="stat-label">Instructors Surveyed</div></div>
+        <div class="stat-cell"><div class="stat-num">4</div><div class="stat-label">Co-design Steps</div></div>
+        <div class="stat-cell"><div class="stat-num">3</div><div class="stat-label">Research Methods</div></div>
+        <div class="stat-cell"><div class="stat-num">U-M</div><div class="stat-label">University of Michigan</div></div>
+      </div>
+
+      <figure class="case-img">
+        <img src="assets/vr/poster.png" alt="REMS Poster Fair — Designing effective VR learning settings">
+        <figcaption>Research poster — presented at REMS Poster Fair, University of Michigan</figcaption>
+      </figure>
+    </div>
+
+    <!-- BACKGROUND -->
+    <div class="case-section" id="background">
+      <h2>Background</h2>
+      <p class="phase-label">01 · Background</p>
+      <p>The rapid adoption of VR in higher education has created a significant usability gap. VR platforms like ENGAGE, Mozilla Hubs, and AltSpaceVR provide rich environments for students — but instructors are left to figure out how to teach in them without dedicated tools or evidence-based design guidelines.</p>
+
+      <div class="finding-box">
+        <strong>Research Gap</strong>
+        <p>The absence of design tools and elements targeted specifically for instructors in VR classrooms limits the efficiency of both teaching and learning activities. Few studies have analyzed the VR classroom from the instructor's perspective.</p>
+      </div>
+
+      <figure class="case-img">
+        <img src="assets/vr/classroom2.png" alt="VR classroom environment settings — Mozilla Hubs with labeled design elements">
+        <figcaption>VR classroom viewpoint — Mozilla Hubs VR classroom environment settings showing key design parameters: decoration, wall, window, shelf, table&chair</figcaption>
+      </figure>
+    </div>
+
+    <!-- SPECIFIC AIMS -->
+    <div class="case-section" id="aims">
+      <h2>Specific Aims</h2>
+      <p class="phase-label">02 · Research Goals</p>
+      <ul>
+        <li><strong>Analyze key elements</strong> of design parameters that highly impact the instructor's teaching experience in VR</li>
+        <li><strong>Assess design tools and spaces</strong> to assist instructors through structured interviews with XR design and development teams</li>
+        <li><strong>Explore collaboration patterns</strong> between instructors and VR designers/developers through a co-design workshop methodology</li>
+      </ul>
+    </div>
+
+    <!-- METHOD -->
+    <div class="case-section" id="method">
+      <h2>Method</h2>
+      <p class="phase-label">03 · Research Design</p>
+
+      <h3>Focus Group</h3>
+      <p>Interviews were conducted with the XR design and development team from University of Michigan's XR Initiative to understand current practices, pain points, and design priorities in VR classroom creation.</p>
+
+      <h3>Co-design Workshop</h3>
+      <p>A structured co-design workshop was designed to bring instructors and VR designers into a shared creative process. Each session paired 1 instructor + 1 XR designer, with 1 facilitator and 1 observer.</p>
+      <p>The workshop followed a 4-step structure:</p>
+      <ul>
+        <li><strong>Step 1</strong> — Discuss necessary environmental settings in the VR classroom</li>
+        <li><strong>Step 2</strong> — Define features that can be enabled within those environments</li>
+        <li><strong>Step 3</strong> — Identify which environmental elements afford the desired features (affordance mapping)</li>
+        <li><strong>Step 4</strong> — Develop sketches or prototypes based on the discussion</li>
+      </ul>
+
+      <h3>Participant Criteria</h3>
+      <p><strong>Instructors:</strong> College-level or higher; must have prior exposure or understanding of XR, particularly VR.</p>
+      <p><strong>VR Designers/Developers:</strong> Must have prior experience building VR environments; involved in broader XR development.</p>
+
+      <h3>Data Analysis</h3>
+      <p>Planned analysis used qualitative coding, pattern-finding, and summarization across co-design outputs and interview transcripts.</p>
+    </div>
+
+    <!-- PILOT STUDY -->
+    <div class="case-section" id="pilot">
+      <h2>Pilot Study</h2>
+      <p class="phase-label">04 · Pilot</p>
+      <p>A pilot study was conducted to verify the co-design workshop structure before full deployment. The goals were:</p>
+      <ul>
+        <li>Check the overall flow of the workshop</li>
+        <li>Determine timing for each subtask</li>
+        <li>Identify modifications needed to the mock-up table structure</li>
+      </ul>
+
+      <div class="finding-box">
+        <strong>Pilot Findings</strong>
+        <p>The pilot surfaced adjustments in: timing allocation per step, refinements to the mock-up table format, and methods for facilitating more productive collaboration between instructors and VR designers.</p>
+      </div>
+    </div>
+
+    <!-- SURVEY FINDINGS -->
+    <div class="case-section" id="survey">
+      <h2>Survey Findings — VRTeaching</h2>
+      <p class="phase-label">05 · Survey Data</p>
+      <p>Alongside the co-design workshops, a survey was conducted with 6 instructors (3M, 3F) aged 30–60+, all with at least 7 years of teaching experience, who had used VR in their courses spanning Nursing, Design, Medicine, AR/VR, and Social Work.</p>
+
+      <!-- STAT CARDS -->
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 1.75rem 0;">
+        <div style="background: var(--teal-pale); border-radius: 8px; padding: 1.25rem; text-align: center; border: 1px solid var(--stone);">
+          <div style="font-size: 11px; color: var(--mist); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.1em;">Participants</div>
+          <div style="font-size: 2.2rem; font-weight: 300; color: var(--teal); font-family: 'Fraunces', serif; line-height: 1;">6</div>
+          <div style="font-size: 12px; color: var(--mist); margin-top: 4px;">3M · 3F</div>
+        </div>
+        <div style="background: var(--teal-pale); border-radius: 8px; padding: 1.25rem; text-align: center; border: 1px solid var(--stone);">
+          <div style="font-size: 11px; color: var(--mist); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.1em;">Age range</div>
+          <div style="font-size: 2.2rem; font-weight: 300; color: var(--teal); font-family: 'Fraunces', serif; line-height: 1;">30–60+</div>
+          <div style="font-size: 12px; color: var(--mist); margin-top: 4px;">years</div>
+        </div>
+        <div style="background: var(--teal-pale); border-radius: 8px; padding: 1.25rem; text-align: center; border: 1px solid var(--stone);">
+          <div style="font-size: 11px; color: var(--mist); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.1em;">Teaching exp.</div>
+          <div style="font-size: 2.2rem; font-weight: 300; color: var(--teal); font-family: 'Fraunces', serif; line-height: 1;">7+</div>
+          <div style="font-size: 12px; color: var(--mist); margin-top: 4px;">years min.</div>
+        </div>
+        <div style="background: var(--teal-pale); border-radius: 8px; padding: 1.25rem; text-align: center; border: 1px solid var(--stone);">
+          <div style="font-size: 11px; color: var(--mist); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.1em;">Used HMD</div>
+          <div style="font-size: 2.2rem; font-weight: 300; color: var(--teal); font-family: 'Fraunces', serif; line-height: 1;">4/5</div>
+          <div style="font-size: 12px; color: var(--mist); margin-top: 4px;">instructors</div>
+        </div>
+      </div>
+
+      <h3>Factors influencing VR use</h3>
+      <p style="font-size: 0.82rem; color: var(--mist); margin-bottom: 0.75rem;">Mean score · 1 (strongly disagree) → 5 (strongly agree)</p>
+      <div style="position: relative; width: 100%; height: 320px; margin-bottom: 2.5rem;">
+        <canvas id="factorsChart" role="img" aria-label="Horizontal bar chart — factors influencing VR use rated 1-5">Knowledge of VR use cases 4.17, HMD access 4.00, VR hardware functionality 3.83, Time constraints 3.67.</canvas>
+      </div>
+
+      <h3>Preparation experience</h3>
+      <p style="font-size: 0.82rem; color: var(--mist); margin-bottom: 0.75rem;">Mean score · 1 (strongly disagree) → 5 (strongly agree)</p>
+      <div style="position: relative; width: 100%; height: 220px; margin-bottom: 2.5rem;">
+        <canvas id="prepChart" role="img" aria-label="Horizontal bar chart — preparation experience">Knew necessary VR tools 4.33, Had adequate help 4.00, Sufficient knowledge 4.00.</canvas>
+      </div>
+
+      <h3>Frustration frequency during VR use</h3>
+      <p style="font-size: 0.82rem; color: var(--mist); margin-bottom: 0.75rem;">Mean score · 1 (never) → 5 (very often)</p>
+      <div style="position: relative; width: 100%; height: 340px; margin-bottom: 2.5rem;">
+        <canvas id="frustrationChart" role="img" aria-label="Horizontal bar chart — frustration frequency">Confusing UI 3.17, Confusing workflow 3.17, Lack of documentation 3.17.</canvas>
+      </div>
+
+      <h3>Key themes</h3>
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 1rem;">
+        <div style="background: var(--teal-pale); border-radius: 12px; padding: 1.25rem; border: 1px solid var(--stone);">
+          <div style="font-size: 11px; font-weight: 600; color: #E24B4A; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px;">Challenges</div>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; padding: 0;">
+            <li style="font-size: 13px; color: var(--ink);">📱 Student hardware access</li>
+            <li style="font-size: 13px; color: var(--ink);">🎓 Untrained instructors</li>
+            <li style="font-size: 13px; color: var(--ink);">⚠️ Technical issues</li>
+          </ul>
+        </div>
+        <div style="background: var(--teal-pale); border-radius: 12px; padding: 1.25rem; border: 1px solid var(--stone);">
+          <div style="font-size: 11px; font-weight: 600; color: var(--teal); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px;">Learning outcomes</div>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; padding: 0;">
+            <li style="font-size: 13px; color: var(--ink);">📈 Improved learning</li>
+            <li style="font-size: 13px; color: var(--ink);">👥 Improved engagement</li>
+            <li style="font-size: 13px; color: var(--ink);">✓ No negative effects</li>
+          </ul>
+        </div>
+        <div style="background: var(--teal-pale); border-radius: 12px; padding: 1.25rem; border: 1px solid var(--stone);">
+          <div style="font-size: 11px; font-weight: 600; color: var(--teal-mid); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px;">Overall experience</div>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; padding: 0;">
+            <li style="font-size: 13px; color: var(--ink);">🔌 Easy to integrate</li>
+            <li style="font-size: 13px; color: var(--ink);">🎯 Aligned with goals</li>
+            <li style="font-size: 13px; color: var(--ink);">⭐ Worth the effort</li>
+          </ul>
+        </div>
+      </div>
+
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+      <script>
+        const bar1='#1A6B7A', bar2='#2D8C9E', barGray='#94A3B8', barRed='#E24B4A', barPink='#F09595';
+        const sharedOpts = {
+          indexAxis:'y', responsive:true, maintainAspectRatio:false,
+          plugins:{ legend:{display:false}, tooltip:{callbacks:{label:ctx=>' '+ctx.parsed.x.toFixed(2)}} },
+          scales:{
+            x:{min:0,max:5,ticks:{color:'#7A9FA8',font:{size:11}},grid:{color:'#D8F0F4'}},
+            y:{ticks:{color:'#0F1A1E',font:{size:12}},grid:{display:false}}
+          }
+        };
+        new Chart(document.getElementById('factorsChart'),{type:'bar',data:{labels:['Knowledge of VR use cases','HMD hardware access','VR hardware functionality','Time constraints','Own VR knowledge','Budget constraints','Students\' technical level','Classroom layout','Class size'],datasets:[{data:[4.17,4.00,3.83,3.67,3.67,3.17,3.00,2.67,2.67],backgroundColor:[4.17,4.00,3.83,3.67,3.67,3.17,3.00,2.67,2.67].map(v=>v>=4?bar1:v>=3?bar2:barGray),borderRadius:4,barThickness:22}]},options:sharedOpts});
+        new Chart(document.getElementById('prepChart'),{type:'bar',data:{labels:['Knew necessary VR tools','Had adequate help','Sufficient VR knowledge','Had enough resources','Ran into few tech barriers'],datasets:[{data:[4.33,4.00,4.00,3.33,2.83],backgroundColor:[4.33,4.00,4.00,3.33,2.83].map(v=>v>=4?bar1:v>=3?bar2:barGray),borderRadius:4,barThickness:22}]},options:sharedOpts});
+        new Chart(document.getElementById('frustrationChart'),{type:'bar',data:{labels:['Confusing UI','Confusing workflow','Lack of documentation','Missing features','Sharing camera views','Simulator sickness','Software bugs','Uncomfortable hardware','Hardware bugs'],datasets:[{data:[3.17,3.17,3.17,3.00,2.83,2.50,2.33,2.00,1.67],backgroundColor:[3.17,3.17,3.17,3.00,2.83,2.50,2.33,2.00,1.67].map(v=>v>=3?barRed:v>=2.5?barPink:barGray),borderRadius:4,barThickness:22}]},options:sharedOpts});
+      </script>
+    </div>
+
+    <!-- KEY FINDINGS -->
+    <div class="case-section" id="findings">
+      <h2>Key Findings</h2>
+      <p class="phase-label">06 · Findings</p>
+
+      <h3>Top Challenges for Instructors</h3>
+      <ul>
+        <li><strong>Student hardware access</strong> — the most frequently cited barrier; students' personal computers and computing habits created the greatest friction</li>
+        <li><strong>Lack of trained instructors</strong> — no institutional support or training pipelines for educators new to VR</li>
+        <li><strong>Technical issues</strong> — software bugs, connectivity failures, platform limitations</li>
+      </ul>
+
+      <h3>Learning Outcomes</h3>
+      <ul>
+        <li>VR experience improved students' learning of the topic</li>
+        <li>Improved student engagement with the lesson</li>
+        <li>Students experienced few to no negative effects during the VR session</li>
+      </ul>
+
+      <h3>Most Important Factors (ranked)</h3>
+      <ul>
+        <li><strong>1st —</strong> Access to HMD hardware (mean rank: 3.67)</li>
+        <li><strong>2nd —</strong> Time constraints (4.33)</li>
+        <li><strong>3rd —</strong> Class size (4.50)</li>
+        <li><strong>4th —</strong> Budget constraints (5.17)</li>
+      </ul>
+
+      <div class="finding-box">
+        <strong>Key Insight</strong>
+        <p>Instructors who used VR successfully shared three common conditions: they knew which VR tools and platforms to use, they had adequate help when obstacles arose, and they had sufficient prior VR knowledge to envision its pedagogical use — suggesting a clear need for instructor onboarding and tool-specific training programs.</p>
+      </div>
+
+      <h3>Expected Design Outcomes</h3>
+      <ul>
+        <li>Design parameters (environmental settings, lighting, spatial layout) that affect teaching from the instructor's perspective</li>
+        <li>Divergences in perspective between instructors and VR designers/developers — revealing where assumptions differ most</li>
+      </ul>
+    </div>
+
+    <!-- REFLECTION -->
+    <div class="case-section" id="reflection">
+      <h2>Reflection</h2>
+      <p>This project pushed me to think about VR not as a display technology but as a classroom environment that has to be intentionally designed for the humans who teach inside it. Key lessons:</p>
+      <ul>
+        <li><strong>The instructor is the overlooked user.</strong> Most VR research focuses on the student experience. Centering the instructor revealed a completely different set of needs — spatial awareness, student monitoring, tool access — that existing platforms weren't addressing.</li>
+        <li><strong>Co-design surfaces assumption gaps early.</strong> Watching instructors and VR developers interpret "good classroom design" differently in real time was the most valuable data the study produced — more revealing than any survey.</li>
+        <li><strong>Survey data requires careful triangulation.</strong> The quantitative survey surfaced patterns (hardware access as top barrier, learning outcomes as positive) but the open-ended responses showed far more nuance — especially around the emotional labor of managing student comfort in immersive environments.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="next-project">
+    <div>
+      <p class="next-label">Next Project</p>
+      <a href="project-vr-construction.html" class="next-title">Immersive VR Training for Human-Robot Collaboration →</a>
+    </div>
+  </div>
+
+  <script>
+    const toc = document.getElementById('caseToc');
+    const hero = document.querySelector('.case-hero');
+    if (toc && hero) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          toc.classList.toggle('toc-visible', !entry.isIntersecting);
+        });
+      }, { threshold: 0 });
+      observer.observe(hero);
+    }
+  </script>
+</body>
+</html>

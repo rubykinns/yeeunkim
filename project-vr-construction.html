@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VR Human-Robot Collaboration - Yeeun Kim</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;1,9..144,200&family=Instrument+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1A1208;--amber:#854F0B;--amb-mid:#BA7517;--amb-lt:#FAEEDA;--amb-pale:#FDF8F0;--stone:#EDE5D5;--mist:#A89070;--paper:#fff;--white:#FDFAF5}
+html{scroll-behavior:smooth}
+body{font-family:"Instrument Sans",sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-weight:300}
+nav{position:sticky;top:0;z-index:100;padding:1.1rem 4rem;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--stone)}
+.nl{font-family:"Fraunces",Georgia,serif;font-size:1.1rem;font-weight:300;font-style:italic;letter-spacing:.02em;text-decoration:none;color:var(--ink)}.nl span{font-style:normal;color:var(--amber)}
+.nb{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);text-decoration:none}
+.hero{background:var(--amber);padding:6rem 4rem 0;position:relative;overflow:hidden}
+.hi{max-width:860px;margin:0 auto;position:relative}
+.ct{font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--amb-lt);margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem}
+.ct::before{content:"";display:block;width:24px;height:1px;background:var(--amb-lt)}
+h1.ht{font-family:"Fraunces",serif;font-size:clamp(2rem,5.5vw,4.5rem);font-weight:200;line-height:1.05;letter-spacing:-.03em;color:#fff;margin-bottom:.6rem}
+.hsub{font-size:1rem;font-weight:300;color:rgba(255,255,255,.5);margin-bottom:3rem}
+.hc{width:100%;margin-top:3rem;border-radius:8px 8px 0 0;overflow:hidden}
+.hc img{width:100%;display:block}
+.meta-bar{background:var(--amb-pale);border-bottom:1px solid var(--stone);padding:0 4rem}
+.mi{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap}
+.m{padding:1.5rem 2.5rem 1.5rem 0;margin-right:2.5rem;border-right:1px solid var(--stone)}
+.m:last-child{border-right:none}
+.m label{display:block;font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--amb-mid);margin-bottom:.35rem}
+.m span{font-size:.88rem;font-weight:500;color:var(--ink)}
+.body{max-width:860px;margin:0 auto;padding:4rem 4rem 8rem}
+.case-toc{display:none}
+@media(min-width:1280px){.case-toc{display:block;position:fixed;top:6rem;left:max(1.5rem,calc(50% - 560px));width:160px;opacity:0;pointer-events:none;transition:opacity .4s}.case-toc.tv{opacity:1;pointer-events:all}}
+.tl{font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mist);margin-bottom:1rem}
+.tlist{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.tlist a{font-size:.78rem;color:var(--mist);text-decoration:none;display:block;padding:.2rem 0 .2rem .75rem;border-left:2px solid transparent;transition:color .2s,border-color .2s;line-height:1.4}
+.tlist a:hover{color:var(--amber);border-left-color:var(--amber)}
+.s{margin-bottom:5rem;scroll-margin-top:6rem}
+.s h2{font-family:"Fraunces",serif;font-size:1.6rem;font-weight:300;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1px solid var(--stone)}
+.s h3{font-family:"Fraunces",serif;font-size:1.1rem;font-weight:400;color:var(--amber);margin:2rem 0 .75rem}
+.s p{font-size:.95rem;line-height:1.9;color:#5A4A30;margin-bottom:1rem}
+.s ul{margin:.75rem 0 1rem 1.25rem;display:flex;flex-direction:column;gap:.45rem}
+.s ul li{font-size:.92rem;line-height:1.75;color:#5A4A30}
+.fi{width:100%;border-radius:8px;overflow:hidden;margin:1.75rem 0;border:1px solid var(--stone)}
+.fi img{width:100%;display:block}
+.fi figcaption{font-size:.7rem;color:var(--mist);letter-spacing:.1em;text-transform:uppercase;padding:.6rem 1rem;background:var(--amb-pale);border-top:1px solid var(--stone)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.75rem 0}
+.g2 figure{border-radius:8px;overflow:hidden;border:1px solid var(--stone)}
+.g2 img{width:100%;display:block}
+.g2 figcaption{font-size:.68rem;color:var(--mist);letter-spacing:.08em;text-transform:uppercase;padding:.5rem .75rem;background:var(--amb-pale);border-top:1px solid var(--stone)}
+.fb{background:var(--amb-lt);border-left:3px solid var(--amber);padding:1.25rem 1.5rem;margin:1.75rem 0;border-radius:0 6px 6px 0}
+.fb strong{display:block;font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:.5rem}
+.fb p{font-size:.92rem;line-height:1.75;color:var(--ink)!important;margin:0!important}
+.qb{border-left:3px solid var(--amb-mid);padding:1rem 1.5rem;margin:1.25rem 0;background:var(--amb-pale);border-radius:0 6px 6px 0}
+.qb p{font-family:"Fraunces",serif;font-style:italic;font-size:.95rem;color:var(--ink)!important;margin:0 0 .35rem!important;line-height:1.6}
+.qb cite{font-size:.75rem;color:var(--mist)}
+.pl{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amb-mid);background:var(--amb-lt);display:inline-block;padding:.3rem .8rem;border-radius:100px;margin-bottom:1.25rem}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--stone);border:1px solid var(--stone);border-radius:6px;overflow:hidden;margin:1.75rem 0}
+.sc{background:var(--white);padding:1.25rem;text-align:center}
+.sn{font-family:"Fraunces",serif;font-size:1.8rem;font-weight:200;color:var(--amber);line-height:1;margin-bottom:.3rem}
+.sl{font-size:.68rem;color:var(--mist);letter-spacing:.05em}
+.pf{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;margin:1.75rem 0}
+.pb{background:var(--amb-pale);border:1px solid var(--stone);border-radius:10px;padding:1.25rem;text-align:center}
+.pbt{font-family:"Fraunces",serif;font-size:1rem;font-weight:400;color:var(--amber);margin-bottom:.4rem}
+.pbs{font-size:.78rem;color:var(--mist);line-height:1.5}
+.pa{font-size:1.2rem;color:var(--mist);text-align:center;padding:0 .75rem}
+.rq{display:grid;grid-template-columns:1fr;gap:10px;margin:1.75rem 0}
+.rqc{background:var(--amb-pale);border-radius:10px;padding:1.1rem 1.4rem;border:1px solid var(--stone);display:flex;gap:1rem;align-items:flex-start}
+.rqn{font-family:"Fraunces",serif;font-size:1.3rem;font-weight:200;color:var(--amber);min-width:48px;line-height:1.2}
+.rqt{font-size:.88rem;color:var(--ink);line-height:1.6}
+.rc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1.75rem 0}
+.rcc{background:var(--amb-pale);border:1px solid var(--stone);border-radius:10px;padding:1.25rem;display:flex;gap:.85rem;align-items:flex-start}
+.ri{font-size:.72rem;font-weight:700;flex-shrink:0;margin-top:2px;color:var(--amber);min-width:32px;padding:.25rem .4rem;background:var(--amb-lt);border-radius:4px;text-align:center}
+.rt{font-size:.88rem;font-weight:600;color:var(--amber);margin-bottom:.3rem}
+.rd{font-size:.82rem;color:var(--mist);line-height:1.55}
+.sm{background:var(--amb-pale);border-radius:10px;padding:1.25rem;text-align:center;border:1px solid var(--stone)}
+.smn{font-family:"Fraunces",serif;font-size:2.5rem;font-weight:200;color:var(--amber);line-height:1}
+.sml{font-size:11px;color:var(--mist);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.sms{font-size:12px;color:var(--mist);margin-top:4px}
+.np{border-top:1px solid var(--stone);padding:3rem 4rem;max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.npl{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mist);margin-bottom:.5rem}
+.npt{font-family:"Fraunces",serif;font-size:1.2rem;font-weight:300;color:var(--ink);text-decoration:none;transition:color .2s}
+.npt:hover{color:var(--amber)}
+@media(max-width:760px){nav{padding:1rem 1.5rem}.hero{padding:4rem 1.5rem 0}.meta-bar{padding:0 1.5rem}.body{padding:2rem 1.5rem 5rem}.np{padding:2rem 1.5rem;flex-direction:column;gap:1rem}.sg{grid-template-columns:repeat(2,1fr)}.g2,.rc{grid-template-columns:1fr}.m{padding:1rem 1rem 1rem 0;margin-right:1rem}.pf{grid-template-columns:1fr}.pa{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nl"><em>Yeeun</em> <span>Kim</span></a>
+  <a href="index.html#research" class="nb">Back to Portfolio</a>
+</nav>
+
+<div class="hero">
+  <div class="hi">
+    <p class="ct">UX Research · Penn State University · ASME IDETC-CIE 2024</p>
+    <h1 class="ht">Immersive VR Training for Human-Robot Collaboration in Construction</h1>
+    <p class="hsub">An interview study with industry experts and university faculty</p>
+    <div class="hc"><img src="assets/construction/slide-01.png" alt="VR Human-Robot Collaboration in Construction"></div>
+  </div>
+</div>
+
+<div class="meta-bar">
+  <div class="mi">
+    <div class="m"><label>Role</label><span>Lead Researcher</span></div>
+    <div class="m"><label>Team</label><span>Ruby · Cai · Chandran · Liu · Peng · Miller</span></div>
+    <div class="m"><label>Venue</label><span>ASME IDETC-CIE 2024</span></div>
+    <div class="m"><label>Methods</label><span>Interviews · NVivo · Figma · Oculus Quest 2</span></div>
+  </div>
+</div>
+
+<aside class="case-toc" id="caseToc">
+  <p class="tl">Contents</p>
+  <ul class="tlist">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#background">Background</a></li>
+    <li><a href="#video">Prototype Demo</a></li>
+    <li><a href="#rqs">Research Questions</a></li>
+    <li><a href="#method">Methodology</a></li>
+    <li><a href="#analysis">Qualitative Analysis</a></li>
+    <li><a href="#findings">Key Findings</a></li>
+    <li><a href="#prototypes">Prototypes</a></li>
+    <li><a href="#testing">Usability Testing</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#recs">Design Recommendations</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+  </ul>
+</aside>
+
+<div class="body">
+
+  <div class="s" id="overview">
+    <h2>Overview</h2>
+    <p>Construction sites increasingly integrate robots, yet workers need new skills for human-robot collaboration (HRC). This two-phase study identified training gaps through expert interviews, then developed and tested an immersive VR Immersive Training Interface (ITI) — from paper prototypes through Figma to Oculus Quest 2.</p>
+    <div class="sg">
+      <div class="sc"><div class="sn">8</div><div class="sl">Expert interviews</div></div>
+      <div class="sc"><div class="sn">881</div><div class="sl">Coded segments</div></div>
+      <div class="sc"><div class="sn">9</div><div class="sl">Codebook dimensions</div></div>
+      <div class="sc"><div class="sn">0.68</div><div class="sl">IRR kappa</div></div>
+    </div>
+    <div class="pf">
+      <div class="pb"><div class="pbt">Phase 1</div><div class="pbs">Expert interviews and qualitative analysis</div></div>
+      <div class="pa">&#8594;</div>
+      <div class="pb"><div class="pbt">Phase 2</div><div class="pbs">ITI prototype development lo to hi</div></div>
+      <div class="pa">&#8594;</div>
+      <div class="pb"><div class="pbt">Phase 3</div><div class="pbs">Usability testing VR vs Desktop</div></div>
+    </div>
+  </div>
+
+  <div class="s" id="background">
+    <h2>Background</h2>
+    <p class="pl">01 · Problem Space</p>
+    <p>Construction robots create a critical skills gap: workers need competencies for HRC beyond operating robots — understanding how to collaborate safely in unpredictable site conditions.</p>
+    <div class="fb"><strong>Research Gap</strong><p>No comprehensive immersive training experience integrates real-world construction site complexity and HRC dynamics. This study was built to bridge that gap through VR-based learning.</p></div>
+    <p>Immersive VR enables training on complex and hazardous HRC tasks without real-world risk, allowing workers to build skills in a controlled environment before stepping onto an active site.</p>
+  </div>
+
+  <div class="s" id="video">
+    <h2>Prototype Demo</h2>
+    <video
+      src="assets/construction/prototype.mp4"
+      controls
+      style="width:100%; border-radius:8px; margin-top:1rem;">
+    </video>
+  </div>
+
+  <div class="s" id="rqs">
+    <h2>Research Questions</h2>
+    <p class="pl">02 · RQs</p>
+    <div class="rq">
+      <div class="rqc"><div class="rqn">RQ1</div><div class="rqt">What type of training is currently provided for construction robot users, and what are the challenges?</div></div>
+      <div class="rqc"><div class="rqn">RQ2</div><div class="rqt">What are the potential impacts of VR on construction robot training — advantages and disadvantages?</div></div>
+      <div class="rqc"><div class="rqn">RQ3</div><div class="rqt">Which type of construction robot is most suitable for VR-based training?</div></div>
+      <div class="rqc"><div class="rqn">RQ4</div><div class="rqt">Does VR training condition have an effect on the final quiz scores?</div></div>
+      <div class="rqc"><div class="rqn">RQ5</div><div class="rqt">Does VR training condition have an effect on users' perceived satisfaction rate?</div></div>
+    </div>
+  </div>
+
+  <div class="s" id="method">
+    <h2>Methodology</h2>
+    <p class="pl">03 · Phase 1 Interviews</p>
+    <h3>Participants</h3>
+    <p>8 participants: 2 industry experts and 6 university professors — all with direct experience with construction robots and VR.</p>
+    <figure class="fi"><img src="assets/construction/slide-07.jpg" alt="Participant description"><figcaption>Participant overview — industry experts and university faculty with construction robotics experience</figcaption></figure>
+    <h3>Interview Protocol</h3>
+    <p>30-minute ZOOM sessions covering: participant background, current state of robot use in construction, thoughts on VR learning, and benefits and challenges of combining robots with VR training.</p>
+  </div>
+
+  <div class="s" id="analysis">
+    <h2>Qualitative Analysis</h2>
+    <p class="pl">04 · NVivo Coding</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1.75rem 0;">
+      <div class="sm"><div class="sml">Audio files</div><div class="smn">6</div><div class="sms">incl. 1 joint session</div></div>
+      <div class="sm"><div class="sml">Total recorded</div><div class="smn">120</div><div class="sms">minutes of audio</div></div>
+      <div class="sm"><div class="sml">Codes produced</div><div class="smn">881</div><div class="sms">across 9 dimensions</div></div>
+    </div>
+    <div style="background:var(--amb-pale);border-radius:10px;padding:1.5rem;border:1px solid var(--stone);margin:1.75rem 0;">
+      <div style="font-size:11px;color:var(--mist);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;">Inter-rater reliability — Cohen's kappa</div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div style="flex:1;height:10px;background:var(--stone);border-radius:5px;overflow:hidden;"><div style="height:100%;width:68%;background:var(--amber);border-radius:5px;"></div></div>
+        <div style="font-family:Fraunces,serif;font-size:1.6rem;font-weight:200;color:var(--amber);min-width:64px;">k = 0.68</div>
+      </div>
+      <div style="font-size:12px;color:var(--mist);margin-top:8px;">Substantial agreement — two raters independently coded 20% of transcriptions before full coding commenced</div>
+    </div>
+    <figure class="fi"><img src="assets/construction/slide-09.jpg" alt="NVivo 9-dimensional codebook"><figcaption>NVivo 14 — 9-dimensional codebook applied across 120 minutes of interview data (881 coded segments)</figcaption></figure>
+  </div>
+
+  <div class="s" id="findings">
+    <h2>Key Findings</h2>
+    <p class="pl">05 · Interview Results</p>
+    <h3>RQ1 — Current training and challenges</h3>
+    <p>Three training types exist: formal classroom, one-on-one, and digital. Key challenges: limited resource availability, lack of standardization, and the physical and mental demands of real robot operation.</p>
+    <h3>RQ2 — VR advantages and disadvantages</h3>
+    <div class="g2">
+      <div style="background:var(--amb-pale);border-radius:10px;padding:1.25rem;border:1px solid var(--stone);">
+        <div style="font-size:11px;font-weight:600;color:#0F6E56;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;">Advantages</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;padding:0;">
+          <li style="font-size:13px;color:var(--ink);">Simulates in-person training experience</li>
+          <li style="font-size:13px;color:var(--ink);">No location restrictions</li>
+          <li style="font-size:13px;color:var(--ink);">Provides realism for spatial awareness</li>
+        </ul>
+      </div>
+      <div style="background:var(--amb-pale);border-radius:10px;padding:1.25rem;border:1px solid var(--stone);">
+        <div style="font-size:11px;font-weight:600;color:#993C1D;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;">Disadvantages</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;padding:0;">
+          <li style="font-size:13px;color:var(--ink);">Limited by robot type</li>
+          <li style="font-size:13px;color:var(--ink);">Cannot simulate exoskeleton calibration</li>
+          <li style="font-size:13px;color:var(--ink);">Cannot fully replace hands-on training</li>
+        </ul>
+      </div>
+    </div>
+    <div class="qb"><p>"The education they received would be able to simulate the current in-person training."</p>— Interviewee 3</div>
+    <div class="qb"><p>"It would not be possible to simulate the physical interaction between the exoskeleton and the user."</p>— Interviewee 1</div>
+    <h3>RQ3 — Which robots suit VR?</h3>
+    <div class="fb"><strong>Key Finding</strong><p>VR training is most suitable for construction robots requiring only controller operation with spatial awareness. Exoskeletons requiring physical calibration and tactile feedback are NOT well-suited for VR training and cannot replace hands-on fitting.</p></div>
+  </div>
+
+  <div class="s" id="prototypes">
+    <h2>Prototype Development</h2>
+    <p class="pl">06 · Lo-fi to Hi-fi</p>
+    <h3>Low-fidelity (paper)</h3>
+    <p>Paper prototypes covering landing and login pages, training modules, assessment pages, and a final quiz gateway. Tested with engineering graduate students for structural feedback before digital development.</p>
+    <figure class="fi"><img src="assets/construction/slide-13.jpg" alt="Lo-fi paper prototype"><figcaption>Lo-fi prototype — paper screens for landing, training modules, and assessment flows</figcaption></figure>
+    <h3>Medium-fidelity (Figma + Oculus Quest 2)</h3>
+    <ul>
+      <li>Task-based learning modules with clear visual hierarchy</li>
+      <li>Step-by-step guidance with feedback at each stage</li>
+      <li>Quiz feature with immediate feedback on completion</li>
+      <li>Adapted for Oculus Quest 2 for full VR immersion</li>
+    </ul>
+    <figure class="fi"><img src="assets/construction/slide-14.jpg" alt="Figma medium-fi prototype"><figcaption>Medium-fi prototype (Figma) — task-based module with quiz and feedback, adapted for Oculus Quest 2</figcaption></figure>
+  </div>
+
+  <div class="s" id="testing">
+    <h2>Usability Testing</h2>
+    <p class="pl">07 · Between-subjects Design</p>
+    <p>6 participants (civil engineering and architecture students, ages 19–27) split equally between VR and Desktop conditions.</p>
+    <div class="g2">
+      <div style="background:var(--amb-pale);border-radius:10px;padding:1.25rem;border:1px solid var(--stone);">
+        <div style="font-size:11px;font-weight:600;color:var(--amber);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;">3D condition — VR</div>
+        <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:6px;">
+          <li style="font-size:13px;color:var(--ink);">Oculus Quest 2 headset</li>
+          <li style="font-size:13px;color:var(--ink);">N = 3 participants</li>
+          <li style="font-size:13px;color:var(--ink);">Full immersive environment</li>
+        </ul>
+      </div>
+      <div style="background:var(--amb-pale);border-radius:10px;padding:1.25rem;border:1px solid var(--stone);">
+        <div style="font-size:11px;font-weight:600;color:var(--mist);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;">2D condition — Desktop</div>
+        <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:6px;">
+          <li style="font-size:13px;color:var(--ink);">Lenovo laptop (Microsoft Edge)</li>
+          <li style="font-size:13px;color:var(--ink);">N = 3 participants</li>
+          <li style="font-size:13px;color:var(--ink);">Standard screen interface</li>
+        </ul>
+      </div>
+    </div>
+    <figure class="fi">
+      <img src="assets/construction/slide-17.jpg" alt="Usability testing procedure">
+      <figcaption>Testing procedure — VR and desktop conditions</figcaption>
+    </figure>
+
+    <figure class="fi">
+      <img src="assets/construction/slide-16.jpg" alt="Pre and post assessment design">
+      <figcaption>Pre/post quiz and TEI satisfaction survey</figcaption>
+    </figure>
+  </div>
+
+  <div class="s" id="results">
+    <h2>Statistical Results</h2>
+    <p class="pl">08 · Mann-Whitney U Test</p>
+    <p>Data was non-normally distributed (Shapiro-Wilk p &lt; 0.001), so Mann-Whitney U tests were used for both RQ4 and RQ5.</p>
+
+    <div style="margin:1.75rem 0;">
+      <p style="font-size:11px;color:var(--mist);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;font-weight:600;">RQ4 — Quiz scores: VR vs Desktop (mean rank)</p>
+      <div style="position:relative;width:100%;height:160px;">
+        <canvas id="qc" role="img" aria-label="Bar chart VR mean rank 2.83 vs Desktop 2.17, not statistically significant">Not significant p=0.400.</canvas>
+      </div>
+      <p style="font-size:12px;color:var(--mist);margin-top:8px;text-align:center;">U=2.5, z=−0.913, p=0.400 — not statistically significant</p>
+    </div>
+
+    <div style="margin:2rem 0;">
+      <p style="font-size:11px;color:var(--mist);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;font-weight:600;">RQ5 — Satisfaction mean ranks (VR vs Desktop)</p>
+      <div style="position:relative;width:100%;height:180px;">
+        <canvas id="sc" role="img" aria-label="Satisfaction comparison, both p=0.200 not significant">Not significant.</canvas>
+      </div>
+      <p style="font-size:12px;color:var(--mist);margin-top:8px;text-align:center;">Both questions p=0.200 — not statistically significant</p>
+    </div>
+
+    <figure class="fi"><img src="assets/construction/slide-19.jpg" alt="Statistical results"><figcaption>Statistical results — survey scores across VR and Desktop conditions</figcaption></figure>
+
+    <div class="fb"><strong>Interpretation</strong><p>No statistically significant differences were found between conditions — most likely due to the very small sample size (N=3 per group). The study's primary contribution is the validated prototype and grounded design recommendations, not a definitive verdict on VR effectiveness.</p></div>
+  </div>
+
+  <div class="s" id="recs">
+    <h2>Design Recommendations</h2>
+    <p class="pl">09 · For VR HRC Training</p>
+    <div class="rc">
+      <div class="rcc"><div class="ri">VR</div><div><div class="rt">Immersive interaction</div><div class="rd">Engage participants through realistic VR scenarios simulating real construction site dynamics and robot behavior.</div></div></div>
+      <div class="rcc"><div class="ri">HRC</div><div><div class="rt">Collaboration environments</div><div class="rd">Design environments modeling HRC — not solo operation — to build correct teamwork mental models.</div></div></div>
+      <div class="rcc"><div class="ri">UX</div><div><div class="rt">Clear instructions</div><div class="rd">Provide step-by-step guidance at each stage to reduce cognitive load during unfamiliar VR interaction.</div></div></div>
+      <div class="rcc"><div class="ri">UD</div><div><div class="rt">User-centered design</div><div class="rd">Adapt to the diversity of construction worker backgrounds and varying technology familiarity levels.</div></div></div>
+      <div class="rcc" style="grid-column:1/-1;"><div class="ri">FB</div><div><div class="rt">Feedback metrics</div><div class="rd">Provide real-time performance feedback throughout training — not just at the final quiz — enabling self-monitoring and correction during the learning process.</div></div></div>
+    </div>
+  </div>
+
+  <div class="s" id="reflection">
+    <h2>Reflection</h2>
+    <ul>
+      <li><strong>Expert interviews unlock what surveys miss.</strong> The richest data came from unstructured moments — when interviewees explained why exoskeletons cannot be trained in VR without trying on the hardware. That nuance would never appear in a survey.</li>
+      <li><strong>Small N is not a failure.</strong> Lack of statistical significance at N=3 per group is entirely expected. The contribution is the validated prototype and grounded design recommendations.</li>
+      <li><strong>Qualitative rigor requires upfront planning.</strong> Establishing inter-rater reliability before full coding forced alignment on the codebook before investing hundreds of hours in divergent interpretations.</li>
+      <li><strong>VR has genuine limits — and acknowledging them matters.</strong> The finding that exoskeletons cannot benefit from VR training is as valuable as a positive result. Knowing where VR cannot replace embodied experience shapes smarter research design.</li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="np">
+  <div><p class="npl">Published at</p><a href="https://asmedigitalcollection.asme.org" target="_blank" class="npt">ASME IDETC-CIE 2024 ↗</a></div>
+  <div style="text-align:right;"><p class="npl">Back to portfolio</p><a href="index.html#research" class="npt">← View all projects</a></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+var amb="#BA7517",gray="#D3C9B8",mist="#A89070",grid="#EDE5D5";
+var base={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return" Mean rank: "+c.parsed.y.toFixed(2)}}}},scales:{x:{ticks:{color:"#5A4A30",font:{size:12}},grid:{display:false}},y:{min:0,max:6,ticks:{color:mist,font:{size:11}},grid:{color:grid}}}};
+new Chart(document.getElementById("qc"),{type:"bar",data:{labels:["VR condition","Desktop condition"],datasets:[{data:[2.83,2.17],backgroundColor:[amb,gray],borderRadius:4,barThickness:60}]},options:base});
+new Chart(document.getElementById("sc"),{type:"bar",data:{labels:["Liked training - VR","Liked training - Desktop","Fun learning - VR","Fun learning - Desktop"],datasets:[{data:[2.23,4.67,2.50,4.50],backgroundColor:[amb,gray,amb,gray],borderRadius:4,barThickness:44}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:"#5A4A30",font:{size:11},maxRotation:10},grid:{display:false}},y:{min:0,max:6,ticks:{color:mist,font:{size:11}},grid:{color:grid}}}}});
+var toc=document.getElementById("caseToc"),hero=document.querySelector(".hero");
+if(toc&&hero){new IntersectionObserver(function(e){e.forEach(function(en){toc.classList.toggle("tv",!en.isIntersecting)});},{threshold:0}).observe(hero);}
+</script>
+</body>
+</html>
